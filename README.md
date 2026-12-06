@@ -1,55 +1,85 @@
 # Starlight Digits
 
-A real-time, two-player number guessing game built for long-distance couples and friends. Create a room, choose 3–6 digits (default 4), lock in your secret numbers, watch every digit your partner types and erases live over WebSockets, and race turn-by-turn (60 seconds per round) to crack each other's code.
+A real-time, two-player secret number guessing game built for long-distance couples and friends. Create a private room, pick your secret number, watch every digit your partner types and erases live over WebSockets, and race turn-by-turn to crack each other's code.
+
+---
 
 ## Features
 
-- **Room-Based Matchmaking**: Enter any Room ID and username to create a room (first player becomes Admin) or join an existing room (up to 2 players).
-- **Admin Controls**: The room Admin selects the digit length (3–6 digits, default 4) and starts each round.
-- **Live Keystroke Mirroring**: Watch your partner type and erase digits in real time on your screen.
-- **Smart Guess Clues**: After every guess, automatically shows how many digits are **Included** in the secret number and how many are in the **Exact** right place (e.g., secret `2345`, guess `2354` → `4 Included`, `2 Exact`).
-- **60-Second Turn Timer**: Synchronized server-authoritative countdown per turn.
-- **Disconnect Pause & Instant Rejoin**: If either player disconnects mid-game, the timer and game pause safely. Rejoining with the exact same Room ID and username restores their session, secret number, and resumes the timer.
-- **Emoji Reactions & Web Audio SFX**: Send live floating emoji vibes (`❤️ 🤔 🔥 😱 😂 ✨`) and enjoy subtle synthesized sounds with a mute toggle.
+- **Room-Based Matchmaking & Admin Controls**
+  - Enter any Room ID and username to create a room (first player becomes the room **Admin**) or join an open room (maximum 2 players per room).
+  - The Admin chooses the secret number length (**3 to 6 digits**, with **4** pre-selected) and starts each round.
+- **Live Keystroke Mirroring**
+  - Every digit typed or erased by the active player appears and disappears instantaneously on the opponent's screen in real time.
+- **10-Second Guess Result Reveal & Closeness Encouragement**
+  - After every guess, both players see a 10-second bottom result card displaying the guessed digits, **Correct Digits**, **Correct Place**, and a dynamic encouragement message tailored to how close the guess was before the next turn begins.
+- **Simultaneous Side-by-Side Guess History**
+  - Both players' past guesses are displayed side by side at the bottom of the screen (yours on the left, your partner's on the right, newest on top), showing each guessed number alongside its `Correct` and `Exact` counts.
+- **Synchronized 60-Second Turns**
+  - Each player gets 60 seconds per turn with a server-authoritative countdown ring.
+- **Resilient Pause & Exact-Username Rejoin**
+  - If either player disconnects or leaves mid-game, the active timer freezes and all scores, round progress, secrets, and guess history remain intact while the offline player's name is faded.
+  - Only the disconnected player can rejoin that room using their exact same Room ID and username, resuming right from the frozen moment.
+  - Rooms are automatically deleted as soon as both players leave.
+- **Mobile-First Virtual Keypad UI**
+  - Single-line mobile header, compact responsive layout, custom on-screen numeric keypad (no disruptive native mobile keyboard popups), physical desktop keyboard support, floating emoji reactions (`❤️ 🤔 🔥 😱 😂 ✨`), and synthesized Web Audio sound effects with a mute toggle.
 
-## Local Development
+---
+
+## How to Play
+
+1. **Create or Join a Room:** Player 1 enters a Room ID and username to create the room as Admin; Player 2 joins with the same Room ID and their own username.
+2. **Choose Digit Length:** The Admin selects **3, 4, 5, or 6 digits** and clicks **Start Game**.
+3. **Lock Secret Numbers:** Both players secretly enter (or randomize) an *n*-digit number. Once both lock in, Round 1 begins.
+4. **Take Turns Guessing:**
+   - On your turn, enter an *n*-digit guess within 60 seconds.
+   - After submitting, a 10-second clue card reveals:
+     - **Correct Digits:** How many digits from your guess exist in the opponent's secret number.
+     - **Correct Place:** How many of those digits are in the exact right position.
+   - *Example:* If the secret number is `2345` and you guess `2354`, you get **4 Correct** and **2 Exact**.
+5. **Win the Round:** Turns alternate until one player matches every digit in the exact place!
+
+---
+
+## Tech Stack
+
+- **Frontend:** React 18, Vite 6, Tailwind CSS v4, Socket.IO Client, Lucide React, Canvas Confetti, Web Audio API
+- **Backend:** Node.js, Express, Socket.IO
+
+---
+
+## Project Structure
+
+```text
+starlight-digits/
+├── client/                  # React + Vite + Tailwind CSS frontend
+│   ├── src/
+│   │   ├── components/      # AmbientBackground, CountdownRing, DigitSlots, GuessHistory,
+│   │   │                    # GuessResultPopup, HeaderBar, NumericKeypad, ReactionBar
+│   │   ├── screens/         # LandingScreen, LobbyScreen, SecretSetupScreen,
+│   │   │                    # GameScreen, VictoryScreen
+│   │   ├── utils/sound.js   # Web Audio synthesizer
+│   │   └── socket.js        # Socket.IO client configuration
+├── server/                  # Node.js + Express + Socket.IO backend
+│   ├── gameLogic.js         # Digit validation, guess evaluation, encouragement tiers
+│   ├── roomManager.js       # Room lifecycle, timers, pause/rejoin state machine
+│   └── index.js             # Express + Socket.IO server entry point
+└── package.json             # Workspace helper scripts
+```
+
+---
+
+## Running Locally
 
 ```bash
-# 1. Install dependencies for both server and client
+# Install dependencies for both server and client
 npm run install:all
 
-# 2. Start the backend WebSocket server (runs on http://localhost:3001)
+# Start the WebSocket backend (http://localhost:3001)
 npm run dev:server
 
-# 3. In a second terminal, start the frontend Vite dev server (runs on http://localhost:5173)
+# In a second terminal, start the frontend dev server (http://localhost:5173)
 npm run dev:client
 ```
 
-Open `http://localhost:5173` in two browser windows (or regular + incognito) to play locally.
-
-## Free Deployment (Render + Vercel)
-
-### 1. Deploy the Backend on Render (Free Web Service)
-1. Push this repository to GitHub.
-2. In [Render](https://render.com/), click **New +** → **Web Service** and connect your GitHub repository.
-3. Configure the service:
-   - **Root Directory**: `server`
-   - **Runtime**: `Node`
-   - **Build Command**: `npm install`
-   - **Start Command**: `npm start`
-   - **Instance Type**: `Free`
-4. Add Environment Variables on Render (you can add `CLIENT_URL` after deploying Vercel, then redeploy):
-   - `CLIENT_URL`: `https://your-app-name.vercel.app` (supports comma-separated URLs if needed)
-5. Deploy and copy your Render URL (e.g. `https://starlight-digits-server.onrender.com`).
-
-### 2. Deploy the Frontend on Vercel (Free Hobby Plan)
-1. In [Vercel](https://vercel.com/), click **Add New...** → **Project** and import the same GitHub repository.
-2. Configure the project:
-   - **Root Directory**: `client`
-   - **Framework Preset**: `Vite`
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-3. Add Environment Variable:
-   - `VITE_SERVER_URL`: `https://starlight-digits-server.onrender.com` (your Render backend URL, with no trailing slash)
-4. Click **Deploy**.
-5. Copy your live Vercel URL (`https://your-app-name.vercel.app`), set it as `CLIENT_URL` in Render's Environment settings, and save so Render allows CORS from your Vercel domain.
+Open `http://localhost:5173` in two separate browser tabs (or regular + incognito windows) to play locally.
