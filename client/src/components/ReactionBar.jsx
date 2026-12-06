@@ -24,7 +24,7 @@ export default function ReactionBar({ onSend, floatingReactions = [] }) {
       </div>
 
       {/* Reaction pill bar */}
-      <div className="flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-white/[0.04] backdrop-blur-xl border border-white/10 px-3 py-1.5 shadow-lg">
+      <div className="flex items-center justify-center gap-1 sm:gap-2 rounded-full bg-white/[0.04] backdrop-blur-xl border border-white/10 px-2.5 py-1 sm:px-3 sm:py-1.5 shadow-lg">
         <span className="hidden sm:inline text-[11px] font-medium text-slate-400 mr-1">
           Send vibe:
         </span>
@@ -33,7 +33,7 @@ export default function ReactionBar({ onSend, floatingReactions = [] }) {
             key={emoji}
             type="button"
             onClick={() => onSend(emoji)}
-            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full hover:bg-white/10 active:scale-125 text-lg sm:text-xl transition cursor-pointer"
+            className="flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full hover:bg-white/10 active:scale-125 text-base sm:text-xl transition cursor-pointer"
             title={`Send ${emoji}`}
           >
             {emoji}

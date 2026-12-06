@@ -67,8 +67,8 @@ export default function CountdownRing({
   }
 
   return (
-    <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
-      <svg className="-rotate-90" width={size} height={size}>
+    <div className="relative flex items-center justify-center h-15 w-15 sm:h-[78px] sm:w-[78px]">
+      <svg className="-rotate-90 w-full h-full" viewBox={`0 0 ${size} ${size}`}>
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -91,10 +91,10 @@ export default function CountdownRing({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className={`font-mono-digits text-xl font-extrabold leading-none ${textColor}`}>
+        <span className={`font-mono-digits text-base sm:text-xl font-extrabold leading-none ${textColor}`}>
           {seconds}s
         </span>
-        <span className="mt-0.5 text-[10px] uppercase tracking-wider text-slate-400">
+        <span className="mt-0.5 text-[9px] sm:text-[10px] uppercase tracking-wider text-slate-400">
           {paused ? 'Paused' : 'Left'}
         </span>
       </div>

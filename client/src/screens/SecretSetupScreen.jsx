@@ -23,18 +23,6 @@ export default function SecretSetupScreen({ room, onSubmitSecret, error }) {
     }
   };
 
-  const handleValueChange = useCallback(
-    (next) => {
-      if (isLocked || paused || submitting) return;
-      setSecret((prev) => {
-        if (next.length > prev.length) sound.playKey();
-        else if (next.length < prev.length) sound.playErase();
-        return next;
-      });
-    },
-    [isLocked, paused, submitting]
-  );
-
   const appendDigit = useCallback(
     (d) => {
       if (isLocked || paused || submitting) return;
@@ -140,7 +128,7 @@ export default function SecretSetupScreen({ room, onSubmitSecret, error }) {
           <p className="mt-1 text-xs sm:text-sm text-slate-300">
             {isLocked
               ? `Waiting for ${opponent?.username || 'your partner'} to lock in their secret number.`
-              : `Tap the boxes for your mobile keyboard or use the keypad below.`}
+              : `Use the keypad below or your keyboard to choose your secret.`}
           </p>
         </div>
 
@@ -199,11 +187,6 @@ export default function SecretSetupScreen({ room, onSubmitSecret, error }) {
                 value={secret}
                 masked={masked}
                 variant="active"
-                interactive={!isLocked && !paused && !submitting}
-                disabled={paused || submitting}
-                onValueChange={handleValueChange}
-                onEnter={handleSubmit}
-                onClear={handleClear}
               />
 
               <div className="flex items-center justify-center gap-3">

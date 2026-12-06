@@ -1,80 +1,33 @@
-import { useRef } from 'react';
-
 export default function DigitSlots({
   digitCount,
   value = '',
   masked = false,
   variant = 'active', // 'active' | 'live-partner' | 'revealed'
   shake = false,
-  interactive = false,
-  disabled = false,
-  onValueChange,
-  onEnter,
-  onClear,
 }) {
-  const inputRef = useRef(null);
   const slots = Array.from({ length: digitCount }, (_, idx) => value[idx] || '');
   const activeCursorIndex = Math.min(value.length, digitCount - 1);
 
   const sizeClasses =
     digitCount >= 6
-      ? 'h-13 w-10 sm:h-18 sm:w-14 text-xl sm:text-3xl rounded-xl'
+      ? 'h-11 w-10 sm:h-16 sm:w-14 text-xl sm:text-3xl rounded-xl'
       : digitCount === 5
-      ? 'h-14 w-11 sm:h-20 sm:w-16 text-2xl sm:text-4xl rounded-xl sm:rounded-2xl'
-      : 'h-14 w-12 sm:h-20 sm:w-18 text-2xl sm:text-4xl rounded-2xl';
-
-  const handleContainerTap = () => {
-    if (interactive && !disabled && inputRef.current) {
-      inputRef.current.focus();
-    }
-  };
-
-  const handleInputChange = (e) => {
-    if (!interactive || disabled || !onValueChange) return;
-    const cleaned = e.target.value.replace(/\D/g, '').slice(0, digitCount);
-    onValueChange(cleaned);
-  };
-
-  const handleInputKeyDown = (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      onEnter?.();
-    } else if (e.key === 'Escape') {
-      e.preventDefault();
-      onClear?.();
-    }
-  };
+      ? 'h-12 w-11 sm:h-18 sm:w-15 text-2xl sm:text-3xl rounded-xl sm:rounded-2xl'
+      : 'h-12 w-12 sm:h-18 sm:w-16 text-2xl sm:text-4xl rounded-xl sm:rounded-2xl';
 
   return (
     <div
-      onClick={handleContainerTap}
-      className={`relative flex items-center justify-center gap-1.5 sm:gap-3 ${
-        interactive && !disabled ? 'cursor-text' : ''
-      } ${shake ? 'animate-shake' : ''}`}
+      className={`flex items-center justify-center gap-1.5 sm:gap-3 select-none ${
+        shake ? 'animate-shake' : ''
+      }`}
     >
-      {interactive && !disabled && (
-        <input
-          ref={inputRef}
-          type="tel"
-          inputMode="numeric"
-          pattern="[0-9]*"
-          autoComplete="one-time-code"
-          aria-label={`Enter ${digitCount} digits`}
-          value={value}
-          onChange={handleInputChange}
-          onKeyDown={handleInputKeyDown}
-          className="absolute inset-0 w-full h-full opacity-0 text-base z-10 cursor-text"
-        />
-      )}
-
       {slots.map((digit, idx) => {
         const isFilled = digit !== '';
         const isCursor =
           variant !== 'revealed' &&
-          ((value.length === idx) || (value.length === digitCount && idx === activeCursorIndex));
+          (value.length === idx || (value.length === digitCount && idx === activeCursorIndex));
 
-        let boxStyle =
-          'bg-white/[0.04] border-white/15 text-slate-500 shadow-inner';
+        let boxStyle = 'bg-white/[0.04] border-white/15 text-slate-500 shadow-inner';
 
         if (variant === 'live-partner') {
           boxStyle = isFilled

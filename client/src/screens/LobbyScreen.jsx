@@ -136,7 +136,7 @@ export default function LobbyScreen({
               <h3 className="text-sm font-semibold text-white">Secret Number Length</h3>
               <p className="text-xs text-slate-400">
                 {isAdmin
-                  ? 'Select between 3 and 6 digits (4 is classic)'
+                  ? 'Select between 3 and 6 digits'
                   : `Selected by admin: ${digitCount} digits`}
               </p>
             </div>
@@ -162,7 +162,7 @@ export default function LobbyScreen({
                 >
                   <div className="font-mono-digits text-xl font-extrabold">{count}</div>
                   <div className="text-[10px] uppercase tracking-wider text-slate-300/80">
-                    {count === 4 ? 'Default' : 'Digits'}
+                    Digits
                   </div>
                 </button>
               );

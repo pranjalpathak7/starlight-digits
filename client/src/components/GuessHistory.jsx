@@ -10,7 +10,7 @@ function SmallGuessCards({ items, emptyText, accent }) {
   }
 
   return (
-    <div className="space-y-2 max-h-[280px] overflow-y-auto pr-0.5">
+    <div className="space-y-1.5 sm:space-y-2 max-h-[280px] overflow-y-auto pr-0.5">
       {items.map((item, idx) => {
         const turnNum = items.length - idx;
 
@@ -37,7 +37,7 @@ function SmallGuessCards({ items, emptyText, accent }) {
         return (
           <div
             key={item.id}
-            className={`rounded-xl border p-2 sm:p-3 transition space-y-1.5 ${
+            className={`rounded-xl border p-2 sm:p-2.5 transition space-y-1 ${
               item.isWin
                 ? 'bg-emerald-500/15 border-emerald-400/45 shadow-[0_0_16px_rgba(16,185,129,0.18)]'
                 : accent === 'rose'
@@ -100,11 +100,11 @@ export default function GuessHistory({
   const partnerGuesses = ordered.filter((g) => g.guesserId !== myId);
 
   return (
-    <section className="w-full rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 p-3 sm:p-5 shadow-xl shadow-black/30">
-      <div className="grid grid-cols-2 gap-2.5 sm:gap-5">
+    <section className="w-full rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 p-2.5 sm:p-4 shadow-xl shadow-black/30">
+      <div className="grid grid-cols-2 gap-2 sm:gap-5">
         {/* Left Column: My Guessed Cards */}
         <div className="min-w-0">
-          <div className="flex items-center justify-between gap-1 mb-2">
+          <div className="flex items-center justify-between gap-1 mb-1.5 sm:mb-2">
             <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-rose-300 truncate">
               Your Guesses
             </h3>

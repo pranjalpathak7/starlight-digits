@@ -82,16 +82,6 @@ export default function GameScreen({
     [onTypingUpdate]
   );
 
-  const handleInputValueChange = useCallback(
-    (nextValue) => {
-      if (!isMyTurn || paused || isRevealing || submitting) return;
-      if (nextValue.length > draft.length) sound.playKey();
-      else if (nextValue.length < draft.length) sound.playErase();
-      updateDraft(nextValue);
-    },
-    [draft.length, isMyTurn, isRevealing, paused, submitting, updateDraft]
-  );
-
   const appendDigit = useCallback(
     (d) => {
       if (!isMyTurn || paused || isRevealing || submitting) return;
@@ -162,13 +152,13 @@ export default function GameScreen({
   return (
     <>
       <main
-        className={`w-full max-w-4xl mx-auto px-2.5 sm:px-4 pt-3 sm:pt-5 space-y-3.5 sm:space-y-5 ${
-          isRevealing ? 'pb-52 sm:pb-56' : 'pb-8'
+        className={`w-full max-w-4xl mx-auto px-2 sm:px-4 pt-2 sm:pt-4 space-y-2.5 sm:space-y-4 ${
+          isRevealing ? 'pb-52 sm:pb-56' : 'pb-6'
         }`}
       >
         {/* Inline Non-Blocking Pause Banner */}
         {paused && (
-          <div className="rounded-2xl bg-amber-500/12 border border-amber-400/35 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-100 shadow-lg">
+          <div className="rounded-2xl bg-amber-500/12 border border-amber-400/35 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-100 shadow-lg">
             <div className="flex items-center gap-2">
               <PauseCircle className="h-4 w-4 text-amber-300 shrink-0" />
               <span>
@@ -189,12 +179,12 @@ export default function GameScreen({
         )}
 
         {/* Turn Banner & Countdown Card */}
-        <section className="rounded-3xl bg-white/[0.045] backdrop-blur-2xl border border-white/12 p-3.5 sm:p-6 shadow-2xl shadow-black/40">
-          <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/10">
+        <section className="rounded-2xl sm:rounded-3xl bg-white/[0.045] backdrop-blur-2xl border border-white/12 p-3 sm:p-5 shadow-2xl shadow-black/40">
+          <div className="flex items-center justify-between gap-2.5 pb-2.5 sm:pb-4 border-b border-white/10">
             <div className="min-w-0">
-              <div className="flex items-center gap-2 mb-1">
+              <div className="flex items-center gap-2 mb-0.5 sm:mb-1">
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-0.5 text-[11px] sm:text-xs font-semibold border ${
+                  className={`inline-flex items-center gap-1 rounded-full px-2 sm:px-3 py-0.5 text-[10px] sm:text-xs font-semibold border ${
                     isRevealing
                       ? 'bg-amber-500/20 border-amber-400/40 text-amber-200'
                       : isMyTurn
@@ -204,24 +194,24 @@ export default function GameScreen({
                 >
                   {isRevealing ? (
                     <>
-                      <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+                      <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-amber-300" />
                       <span>Result Reveal · Round {roundNumber}</span>
                     </>
                   ) : isMyTurn ? (
                     <>
-                      <Zap className="h-3.5 w-3.5 text-rose-300" />
+                      <Zap className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-rose-300" />
                       <span>Your Turn · Round {roundNumber}</span>
                     </>
                   ) : (
                     <>
-                      <Radio className="h-3.5 w-3.5 text-violet-300 animate-pulse" />
+                      <Radio className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-violet-300 animate-pulse" />
                       <span>Live Watch · Round {roundNumber}</span>
                     </>
                   )}
                 </span>
               </div>
 
-              <h2 className="text-lg sm:text-2xl font-bold text-white truncate">
+              <h2 className="text-base sm:text-2xl font-bold text-white truncate">
                 {isRevealing
                   ? `Checking ${
                       revealEntry.guesserId === me?.id ? 'your' : `${revealEntry.guesserName}'s`
@@ -230,18 +220,18 @@ export default function GameScreen({
                   ? `Guess ${opponent?.username}'s ${digitCount}-digit code`
                   : `${opponent?.username} is guessing your code...`}
               </h2>
-              <p className="text-[11px] sm:text-sm text-slate-400 mt-0.5">
+              <p className="hidden sm:block text-xs sm:text-sm text-slate-400 mt-0.5">
                 {isRevealing
                   ? `${revealEntry.nextTurnPlayerName}'s turn starts automatically after the countdown.`
                   : isMyTurn
-                  ? 'Tap the boxes for your mobile keyboard or use the keypad below.'
+                  ? 'Use the keypad below or your keyboard — your partner sees every digit live!'
                   : opponentOffline
                   ? `${opponent?.username} is currently offline.`
                   : 'Watch every digit appear and erase in real time below.'}
               </p>
             </div>
 
-            <div className="shrink-0 scale-90 sm:scale-100 origin-right">
+            <div className="shrink-0">
               <CountdownRing
                 turnEndsAt={isRevealing ? revealEndsAt : turnEndsAt}
                 turnRemainingMs={isRevealing ? revealRemainingMs : turnRemainingMs}
@@ -254,9 +244,9 @@ export default function GameScreen({
           </div>
 
           {/* Active Input OR Partner Live View OR Reveal Pause */}
-          <div className="pt-4 sm:pt-6 pb-1 sm:pb-2">
+          <div className="pt-3 sm:pt-5 pb-0.5 sm:pb-1">
             {isRevealing ? (
-              <div className="py-4 sm:py-6 flex flex-col items-center space-y-4">
+              <div className="py-3 sm:py-5 flex flex-col items-center space-y-3">
                 <DigitSlots
                   digitCount={digitCount}
                   value={revealEntry.guess}
@@ -267,21 +257,16 @@ export default function GameScreen({
                 </p>
               </div>
             ) : isMyTurn ? (
-              <div className="space-y-4 sm:space-y-5">
+              <div className="space-y-3 sm:space-y-4">
                 <DigitSlots
                   digitCount={digitCount}
                   value={draft}
                   variant="active"
                   shake={shake}
-                  interactive={!paused && !submitting}
-                  disabled={paused || submitting}
-                  onValueChange={handleInputValueChange}
-                  onEnter={handleSubmit}
-                  onClear={handleClear}
                 />
 
                 {error && (
-                  <div className="max-w-xs mx-auto rounded-xl bg-rose-500/15 border border-rose-400/40 px-3.5 py-2 text-xs sm:text-sm text-rose-200 text-center">
+                  <div className="max-w-xs mx-auto rounded-xl bg-rose-500/15 border border-rose-400/40 px-3 py-1.5 text-xs sm:text-sm text-rose-200 text-center">
                     {error}
                   </div>
                 )}

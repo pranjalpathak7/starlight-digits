@@ -16,7 +16,7 @@ export default function NumericKeypad({
   submitLabel = 'Submit Guess',
 }) {
   return (
-    <div className="w-full max-w-[300px] sm:max-w-xs mx-auto select-none">
+    <div className="w-full max-w-[290px] sm:max-w-xs mx-auto select-none">
       <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
         {KEY_ROWS.flat().map((num) => (
           <button
@@ -24,7 +24,7 @@ export default function NumericKeypad({
             type="button"
             disabled={disabled}
             onClick={() => onDigit(num)}
-            className="h-11 sm:h-13 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] active:scale-95 border border-white/10 text-lg sm:text-xl font-mono-digits font-bold text-white shadow-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            className="h-10 sm:h-12 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] active:scale-95 border border-white/10 text-lg sm:text-xl font-mono-digits font-bold text-white shadow-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {num}
           </button>
@@ -36,7 +36,7 @@ export default function NumericKeypad({
           onClick={onClear}
           title="Clear all"
           aria-label="Clear all"
-          className="h-11 sm:h-13 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] active:scale-95 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          className="h-10 sm:h-12 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] active:scale-95 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <RotateCcw className="h-4 w-4" />
         </button>
@@ -45,7 +45,7 @@ export default function NumericKeypad({
           type="button"
           disabled={disabled}
           onClick={() => onDigit('0')}
-          className="h-11 sm:h-13 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] active:scale-95 border border-white/10 text-lg sm:text-xl font-mono-digits font-bold text-white shadow-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          className="h-10 sm:h-12 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] active:scale-95 border border-white/10 text-lg sm:text-xl font-mono-digits font-bold text-white shadow-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
         >
           0
         </button>
@@ -56,9 +56,9 @@ export default function NumericKeypad({
           onClick={onBackspace}
           title="Backspace"
           aria-label="Backspace"
-          className="h-11 sm:h-13 rounded-xl bg-white/[0.04] hover:bg-rose-500/20 active:scale-95 border border-white/10 hover:border-rose-400/30 flex items-center justify-center text-slate-300 hover:text-rose-200 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          className="h-10 sm:h-12 rounded-xl bg-white/[0.04] hover:bg-rose-500/20 active:scale-95 border border-white/10 hover:border-rose-400/30 flex items-center justify-center text-slate-300 hover:text-rose-200 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
         >
-          <Delete className="h-5 w-5" />
+          <Delete className="h-4 w-4 sm:h-5 sm:w-5" />
         </button>
       </div>
 
@@ -66,7 +66,7 @@ export default function NumericKeypad({
         type="button"
         disabled={disabled || !canSubmit}
         onClick={onSubmit}
-        className={`mt-2.5 sm:mt-3 w-full h-11 sm:h-12 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer ${
+        className={`mt-2 sm:mt-3 w-full h-10 sm:h-12 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer ${
           canSubmit && !disabled
             ? 'bg-gradient-to-r from-rose-500 to-violet-600 hover:from-rose-400 hover:to-violet-500 text-white shadow-lg shadow-rose-500/25 active:scale-[0.98]'
             : 'bg-white/[0.05] border border-white/10 text-slate-500 cursor-not-allowed'
